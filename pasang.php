@@ -138,13 +138,13 @@ if (! is_file('.env')) {
 $porta = (int) bacaEnv('TOKO_PORTA');
 if (! $porta || ! portaKosong($porta)) {
     $porta = 0;
-    foreach (range(3010, 3040) as $calon) {
+    foreach (range(3001, 3040) as $calon) {
         if (portaKosong($calon)) {
             $porta = $calon;
             break;
         }
     }
-    $porta ?: berhenti('Porta 3010 sampai 3040 semuanya sedang dipakai program lain.');
+    $porta ?: berhenti('Porta 3001 sampai 3040 semuanya sedang dipakai program lain.');
 }
 aturEnv([
     'APP_ENV' => 'production', 'APP_DEBUG' => 'false', 'APP_URL' => "https://{$alamat}",

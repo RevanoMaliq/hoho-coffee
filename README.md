@@ -147,7 +147,7 @@ git pull
 powershell -ExecutionPolicy Bypass -File C:\laragon\www\hoho-coffee\pasang.ps1
 ```
 
-`git pull` dijalankan di Terminal Laragon, `pasang.ps1` di PowerShell (Admin). Skripnya memilih porta kosong mulai 3010, menyiapkan `.env` dan database, lalu menyalakan website lewat Task Scheduler bernama `HohoCoffee`. Kata sandi sementara panel ditulis di `AKUN-PANEL.txt`. Data yang sudah ada tidak diganti.
+`git pull` dijalankan di Terminal Laragon, `pasang.ps1` di PowerShell (Admin). Skripnya memilih porta kosong mulai 3001, menyiapkan `.env` dan database, lalu menyalakan website lewat Task Scheduler bernama `HohoCoffee`. Kata sandi sementara panel ditulis di `AKUN-PANEL.txt`. Data yang sudah ada tidak diganti.
 
 ## Perintah
 
