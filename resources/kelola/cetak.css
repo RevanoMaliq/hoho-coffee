@@ -1,0 +1,39 @@
+/* Struk, label gelas, dan stiker meja. Di layar tampil sebagai pratinjau, di kertas pas ukurannya. */
+.lembar-cetak { display: grid; justify-items: center; gap: 18px; padding: 24px 0 60px; }
+.alat-cetak { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.struk { width: 72mm; padding: 6mm 5mm; background: #fff; color: #000; font-size: 13px; font-weight: 480; line-height: 1.42; }
+.struk h1 { font-size: 36px; text-align: center; }
+.struk .tengah { text-align: center; }
+.struk hr { margin: 8px 0; border: 0; border-top: 1px dashed #000; }
+.struk li, .struk .jajar { display: flex; justify-content: space-between; gap: 10px; }
+.struk li { padding: 3px 0; }
+.struk li small { display: block; font-size: 13px; }
+.struk .total { font-size: 19px; font-weight: 680; }
+
+.label-gelas { display: flex; flex-wrap: wrap; justify-content: center; gap: 5mm; }
+.label-gelas > li { display: grid; grid-template-rows: auto 1fr auto; width: 50mm; height: 30mm; padding: 2.5mm 3mm; border-radius: 1mm; background: #fff; color: #000; font-size: 11px; font-weight: 520; line-height: 1.25; overflow: hidden; }
+.label-gelas header { display: flex; justify-content: space-between; font-size: 15px; font-weight: 700; font-stretch: 116%; line-height: 1; }
+.label-gelas strong { font-size: 14px; font-weight: 680; line-height: 1.15; }
+.label-gelas footer { display: flex; justify-content: space-between; font-size: 10px; }
+
+.stiker-meja { display: grid; grid-template-columns: repeat(auto-fill, minmax(76mm, 1fr)); gap: 8mm; width: min(100%, 178mm); }
+.stiker-meja > li { display: grid; grid-template-rows: auto 1fr auto; justify-items: center; height: 118mm; padding: 9mm 8mm 8mm; border-radius: 3mm; background: var(--sage); color: #fff; text-align: center; break-inside: avoid; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+.stiker-meja header { display: flex; align-items: baseline; justify-content: space-between; width: 100%; font-size: 4mm; font-weight: 720; font-stretch: 125%; line-height: 1; }
+.stiker-meja header span { font-weight: 540; }
+.stiker-qr { display: grid; place-items: center; align-self: center; padding: 4mm; border-radius: 2mm; background: #fff; }
+.stiker-qr kode-qr { width: 40mm; height: 40mm; }
+.stiker-meja h2 { font-size: 7.4mm; font-weight: 580; font-stretch: 122%; letter-spacing: -.035em; line-height: 1.04; }
+.stiker-meja p { margin-top: 3mm; font-size: 3.5mm; font-weight: 500; line-height: 1.4; text-wrap: balance; }
+
+@media print {
+    @page { margin: 9mm; }
+    html, body { background: #fff; }
+    .pita, .kepala, .sisi, .bawah, .kabar-server, .saringan, .tak-cetak, .alat-cetak, .lompat { display: none !important; }
+    body:has(.sisi) { display: block; }
+    .isi { padding: 0; }
+    .bidang { padding: 0; }
+    .lembar-cetak { display: block; padding: 0; }
+    .stiker-meja { width: auto; grid-template-columns: repeat(2, 1fr); }
+    .label-gelas { display: block; }
+    .label-gelas > li { border-radius: 0; break-after: page; }
+}

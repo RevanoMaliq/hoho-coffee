@@ -1,0 +1,55 @@
+/* Lembar racik. Gelasnya tetap terlihat selama pilihannya digulir. */
+.racik .lembar-gagang { position: absolute; z-index: 3; top: 0; right: 0; left: 0; }
+.racik .lembar-tutup { background: #fff; }
+.racik .lembar-badan { gap: 0; padding: 0; }
+.racik-gambar { position: sticky; z-index: 2; top: 0; display: flex; align-items: center; justify-content: center; height: clamp(190px, 36dvh, 340px); background: var(--sage-tipis); overflow: hidden; }
+.racik-gambar .gambar { flex: none; height: 104%; font-size: 14px; }
+.racik-gambar .makanan { height: 100%; }
+.racik-gambar .foto { width: 100%; height: 100%; aspect-ratio: auto; }
+/* Ukuran besar terlihat lebih besar, supaya bedanya terasa sebelum membaca harganya. */
+.racik-gambar .minuman .wujud { transform: scale(.93); transform-origin: 50% 78%; transition: transform .5s var(--halus); }
+.racik-gambar .minuman.besar .wujud { transform: none; }
+.racik-isi { display: grid; gap: 28px; padding: 22px 20px 30px; }
+.racik-judul { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.racik-judul h2 { padding-top: 5px; font-size: 28px; }
+.racik-isi header p { margin-top: 6px; color: var(--tinta-lembut); }
+.racik-harga { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; }
+.racik-harga strong { color: var(--tinta); font-size: 19px; }
+.racik-rasa h3, .racik-grup h3 { margin-bottom: 12px; }
+.racik-grup h3 small { display: block; margin-top: 3px; color: var(--tinta-lembut); font-weight: 440; font-stretch: 100%; line-height: 1.4; letter-spacing: 0; }
+.racik-grup .kata-cepat { margin-top: 10px; }
+.tambahan { display: grid; }
+.tambahan li { display: flex; align-items: center; justify-content: space-between; min-height: 62px; padding: 8px 0; border-top: 1px solid var(--garis); }
+.tambahan li:last-child { border-bottom: 1px solid var(--garis); }
+.tambahan span { color: var(--tinta-lembut); font-size: 15px; line-height: 1.35; }
+.tambahan strong { display: block; color: var(--tinta); font-size: 16px; font-weight: 560; }
+.tambahan .bulat { border: 1px solid var(--garis-tegas); }
+.racik-kaki { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 10px; }
+.racik-kaki .tombol { min-height: 56px; font-size: 17px; }
+.racik-kaki .hitung button { height: 54px; }
+@media (max-width: 350px) {
+    .racik .lembar-kaki { padding-inline: 12px; }
+    .racik-kaki .hitung button { width: 40px; }
+    .racik-kaki .tombol { padding-inline: 14px; font-size: 16px; }
+}
+@media (min-width: 720px) {
+    .racik .lembar-isi { width: min(1020px, calc(100% - 64px)); height: min(88dvh, 760px); }
+    .racik .lembar-badan { display: block; flex: 1; padding-left: 45%; }
+    .racik-gambar { position: absolute; bottom: 0; left: 0; width: 45%; height: auto; }
+    .racik-gambar .gambar { width: 88%; height: auto; font-size: 17px; }
+    .racik-gambar .makanan { width: 92%; }
+    .racik-gambar .foto { width: 100%; height: 100%; }
+    .racik-isi { padding: 34px 40px 36px; }
+    .racik-judul { padding-right: 52px; }
+    .racik-judul h2 { font-size: 34px; }
+    .racik .lembar-kaki { margin-left: 45%; padding-inline: 40px; }
+    .racik .lembar-gagang { left: auto; padding-right: 22px; }
+    .racik .lembar-tutup { background: var(--sage-tipis); }
+}
+/* Tablet tegak: kolomnya sempit, jadi jaraknya dirapatkan supaya harga muat di tombol. */
+@media (min-width: 720px) and (max-width: 899.98px) {
+    .racik .lembar-isi { width: calc(100% - 40px); }
+    .racik-isi, .racik .lembar-kaki { padding-inline: 24px; }
+    .racik-kaki .hitung button { width: 42px; }
+    .racik-kaki .tombol { padding-inline: 14px; }
+}

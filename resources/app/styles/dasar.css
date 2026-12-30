@@ -1,0 +1,139 @@
+@font-face {
+    font-family: 'Ruma';
+    src: url('../../huruf/ruma.woff2') format('woff2');
+    font-weight: 400 750;
+    font-stretch: 100% 125%;
+    font-display: swap;
+}
+/* Ukuran Arial disamakan supaya tulisan tidak bergeser saat hurufnya selesai dimuat. */
+@font-face {
+    font-family: 'Ruma Cadangan';
+    src: local('Arial');
+    size-adjust: 106%;
+    ascent-override: 103%;
+    descent-override: 30%;
+    line-gap-override: 0%;
+}
+
+/*
+ * Hijau sage dan putih diambil dari gambar profil HOHO Coffee di Linktree. Warna hangat (kayu, plester, lampu)
+ * hanya datang dari gambar gerai. Kalau pemilik punya panduan warna resmi, cukup ganti di sini.
+ */
+:root {
+    --sage: #788c6d;
+    --sage-tua: #47593d;
+    --sage-pekat: #28331f;
+    --sage-muda: #d7dfcf;
+    --sage-tipis: #eef1ea;
+    --latar: #fff;
+    --kartu: #fff;
+    --tinta: #1e2519;
+    --tinta-lembut: #59644f;
+    --garis: #e0e5da;
+    --garis-tegas: #bcc6b3;
+    --daun: #2f6a3a;
+    --daun-muda: #e5efe2;
+    --awas: #7a4d10;
+    --awas-muda: #f5eedf;
+    --galat: #9b3324;
+    --galat-muda: #f8eae6;
+
+    --huruf: 'Ruma', 'Ruma Cadangan', system-ui, sans-serif;
+    --halus: cubic-bezier(.22, .7, .2, 1);
+    --tumpul: 8px;
+    --bayang: 0 12px 36px rgb(30 37 25 / .16);
+
+    --tepi: 20px;
+    --sisi: 20px;
+    --lebar: 1240px;
+    --bilah: calc(62px + env(safe-area-inset-bottom, 0px));
+    --atas: 60px;
+
+    color-scheme: only light;
+    accent-color: var(--sage-tua);
+}
+@media (min-width: 640px) and (max-width: 999.98px) {
+    :root { --tepi: max(28px, calc((100vw - 780px) / 2)); --sisi: var(--tepi); }
+}
+@media (min-width: 1000px) {
+    :root { --tepi: max(40px, calc((100vw - var(--lebar)) / 2)); --sisi: var(--tepi); --bilah: 0px; --atas: 76px; }
+}
+
+*, ::before, ::after { box-sizing: border-box; }
+* { margin: 0; }
+/* Tempat bilah gulir selalu disisakan supaya halaman tidak bergeser saat lembar dibuka. */
+html { background: var(--latar); -webkit-text-size-adjust: 100%; scroll-padding-block: calc(var(--atas) + 20px) calc(var(--bilah) + 16px); scrollbar-gutter: stable; }
+/* Tempat itu tidak ikut tertutup ::backdrop, jadi warnanya disamakan. */
+html.terkunci { overflow: hidden; background: color-mix(in srgb, rgb(24 30 20) 52%, var(--latar)); }
+/* Ponsel tiruan di halaman dua layar tidak memakai bilah gulir. */
+html.di-ponsel, html.di-ponsel * { scrollbar-width: none; }
+/* Isian dan tombol yang disorot lewat papan ketik tidak boleh tertutup bilah keranjang atau tombol bayar. */
+@media (max-width: 999.98px) {
+    html:has(.bilah-isi) { scroll-padding-bottom: calc(var(--bilah) + 84px); }
+    html:has(.keranjang) { scroll-padding-bottom: calc(118px + env(safe-area-inset-bottom, 0px)); }
+}
+body {
+    min-height: 100dvh;
+    font: 440 16px/1.55 var(--huruf);
+    color: var(--tinta);
+    background: var(--latar);
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    -webkit-tap-highlight-color: transparent;
+}
+#app { min-height: 100dvh; }
+#isi { outline: none; }
+
+h1, h2, h3 { font-weight: 600; text-wrap: balance; }
+h1 { font-size: clamp(30px, 7.6vw, 44px); font-stretch: 122%; line-height: 1.06; letter-spacing: -.03em; }
+h2 { font-size: clamp(23px, 5.8vw, 30px); font-stretch: 118%; line-height: 1.12; letter-spacing: -.024em; }
+h3 { font-size: 17px; font-stretch: 110%; line-height: 1.25; letter-spacing: -.012em; }
+p { text-wrap: pretty; }
+ul, ol { padding: 0; list-style: none; }
+small { font-size: 14px; }
+b, strong { font-weight: 640; }
+em, i { font-style: normal; }
+img, svg { display: block; max-width: 100%; }
+/* Gambar yang gagal dimuat, misalnya saat sinyalnya hilang. */
+img[data-gagal] { visibility: hidden; }
+a { color: inherit; text-decoration-color: color-mix(in srgb, currentColor 36%, transparent); text-decoration-thickness: 1px; text-underline-offset: 4px; }
+a:hover { text-decoration-color: currentColor; }
+button, input, select, textarea { font: inherit; color: inherit; letter-spacing: inherit; }
+button { padding: 0; border: 0; background: none; cursor: pointer; text-align: inherit; touch-action: manipulation; }
+button:disabled { cursor: not-allowed; }
+fieldset { min-width: 0; padding: 0; border: 0; }
+dl, dd { margin: 0; }
+:focus-visible { outline: 2px solid var(--tinta); outline-offset: 3px; border-radius: 4px; }
+::selection { background: var(--sage-muda); }
+
+.tersembunyi { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.lompat { position: fixed; top: 8px; left: 8px; z-index: 100; padding: 12px 18px; border-radius: var(--tumpul); background: var(--tinta); color: #fff; opacity: 0; pointer-events: none; }
+.lompat:focus { opacity: 1; pointer-events: auto; }
+
+/* Sebelum aplikasinya menyala. Teks di baliknya untuk mesin pencari dan peramban tanpa JavaScript. */
+.pembuka { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; background: var(--sage); color: #fff; animation: pembuka-hilang .4s 7s forwards; }
+.pembuka .merek { font-size: 26px; animation: terang .5s ease-out; }
+.awal { max-width: 720px; margin: auto; padding: 32px var(--tepi); }
+.awal > * + * { margin-top: 14px; }
+@keyframes pembuka-hilang { to { opacity: 0; visibility: hidden; } }
+@keyframes terang { from { opacity: 0; } }
+
+@media (min-width: 1000px) {
+    .hanya-ponsel { display: none !important; }
+}
+@media (max-width: 999.98px) {
+    .hanya-lebar { display: none !important; }
+}
+
+/* Pindah halaman */
+::view-transition-old(root) { animation: pergi .16s ease-in both; }
+::view-transition-new(root) { animation: datang .34s var(--halus) both; }
+@keyframes pergi { to { opacity: 0; } }
+@keyframes datang { from { opacity: 0; transform: translateY(10px); } }
+
+@media (prefers-reduced-motion: reduce) {
+    *, ::before, ::after { animation-duration: .01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; transition-delay: 0s !important; scroll-behavior: auto !important; }
+}
+@media print {
+    .bilah-atas, .bilah-bawah, .bilah-isi, .bilah-pesan, .pita, .kabar { display: none !important; }
+}

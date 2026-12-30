@@ -1,0 +1,5 @@
+ruma.woff2 diturunkan dari Mona Sans (https://github.com/github/mona-sans),
+Copyright 2022 The Mona Sans Project Authors, lisensi SIL Open Font License 1.1 (OFL.txt).
+
+Yang diubah: hurufnya disaring ke Latin dasar, ketebalannya dibatasi 400 sampai 750, dan lebarnya 100 sampai 125.
+Namanya diganti menjadi Ruma karena lisensinya melindungi nama aslinya.
