@@ -135,6 +135,20 @@ Kebutuhan: PHP 8.3 atau lebih baru dengan ekstensi mbstring, openssl, fileinfo, 
 
 Cadangkan database dan folder `public/unggahan` secara teratur.
 
+## Memasang di server Windows
+
+Cabang `server` berisi kode yang sama dengan `main`, ditambah `vendor`, `public/build`, dan skrip pemasangan. Server tidak perlu Composer, Node, atau perubahan di Apache dan php.ini.
+
+Pertama kali, atau setiap ada pembaruan:
+
+```powershell
+cd C:\laragon\www\hoho-coffee
+git pull
+powershell -ExecutionPolicy Bypass -File C:\laragon\www\hoho-coffee\pasang.ps1
+```
+
+`git pull` dijalankan di Terminal Laragon, `pasang.ps1` di PowerShell (Admin). Skripnya memilih porta kosong mulai 3010, menyiapkan `.env` dan database, lalu menyalakan website lewat Task Scheduler bernama `HohoCoffee`. Kata sandi sementara panel ditulis di `AKUN-PANEL.txt`. Data yang sudah ada tidak diganti.
+
 ## Perintah
 
 | Perintah | Kegunaan |

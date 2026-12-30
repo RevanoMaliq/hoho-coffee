@@ -1,0 +1,118 @@
+{
+  "_Art-Uo0rlMMB.js": {
+    "file": "assets/Art-Uo0rlMMB.js",
+    "name": "Art"
+  },
+  "_Board-6SeTs0A2.js": {
+    "file": "assets/Board-6SeTs0A2.js",
+    "name": "Board",
+    "imports": [
+      "_Art-Uo0rlMMB.js",
+      "_Icon-DaB21iNg.js",
+      "_sound-VCDT2tkk.js"
+    ]
+  },
+  "_Icon-DaB21iNg.js": {
+    "file": "assets/Icon-DaB21iNg.js",
+    "name": "Icon",
+    "imports": [
+      "_Art-Uo0rlMMB.js"
+    ]
+  },
+  "_Qr-CSflZpmZ.js": {
+    "file": "assets/Qr-CSflZpmZ.js",
+    "name": "Qr",
+    "imports": [
+      "_Art-Uo0rlMMB.js"
+    ]
+  },
+  "_bantu-DVK4wR8v.js": {
+    "file": "assets/bantu-DVK4wR8v.js",
+    "name": "bantu"
+  },
+  "_controls-v59Mt0_9.js": {
+    "file": "assets/controls-v59Mt0_9.js",
+    "name": "controls",
+    "imports": [
+      "_Art-Uo0rlMMB.js",
+      "_Icon-DaB21iNg.js"
+    ]
+  },
+  "_sound-VCDT2tkk.js": {
+    "file": "assets/sound-VCDT2tkk.js",
+    "name": "sound"
+  },
+  "resources/app/main.tsx": {
+    "file": "assets/main-Cmx19NPH.js",
+    "name": "main",
+    "src": "resources/app/main.tsx",
+    "isEntry": true,
+    "imports": [
+      "_Art-Uo0rlMMB.js",
+      "_Icon-DaB21iNg.js",
+      "_sound-VCDT2tkk.js",
+      "_controls-v59Mt0_9.js",
+      "_Qr-CSflZpmZ.js",
+      "_Board-6SeTs0A2.js"
+    ],
+    "css": [
+      "assets/main-CVFCG7P4.css"
+    ],
+    "assets": [
+      "assets/ruma-DA5Mo-_u.woff2"
+    ]
+  },
+  "resources/huruf/ruma.woff2": {
+    "file": "assets/ruma-DA5Mo-_u.woff2",
+    "src": "resources/huruf/ruma.woff2"
+  },
+  "resources/kelola/kasir.tsx": {
+    "file": "assets/kasir-CLTZ-gzh.js",
+    "name": "kasir",
+    "src": "resources/kelola/kasir.tsx",
+    "isEntry": true,
+    "imports": [
+      "_Art-Uo0rlMMB.js",
+      "_Icon-DaB21iNg.js",
+      "_controls-v59Mt0_9.js",
+      "_bantu-DVK4wR8v.js"
+    ]
+  },
+  "resources/kelola/kelola.css": {
+    "file": "assets/kelola-DO2mqgX4.css",
+    "name": "kelola",
+    "names": [
+      "kelola.css"
+    ],
+    "src": "resources/kelola/kelola.css",
+    "isEntry": true,
+    "assets": [
+      "assets/ruma-DA5Mo-_u.woff2"
+    ]
+  },
+  "resources/kelola/kelola.tsx": {
+    "file": "assets/kelola-CUkyL8qb.js",
+    "name": "kelola",
+    "src": "resources/kelola/kelola.tsx",
+    "isEntry": true,
+    "imports": [
+      "_sound-VCDT2tkk.js",
+      "_Art-Uo0rlMMB.js",
+      "_bantu-DVK4wR8v.js",
+      "_Qr-CSflZpmZ.js"
+    ]
+  },
+  "resources/kelola/papan.tsx": {
+    "file": "assets/papan-BULlAoOs.js",
+    "name": "papan",
+    "src": "resources/kelola/papan.tsx",
+    "isEntry": true,
+    "imports": [
+      "_Art-Uo0rlMMB.js",
+      "_Icon-DaB21iNg.js",
+      "_sound-VCDT2tkk.js",
+      "_Board-6SeTs0A2.js",
+      "_bantu-DVK4wR8v.js"
+    ]
+  }
+}

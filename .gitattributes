@@ -10,3 +10,8 @@
 /.github export-ignore
 CHANGELOG.md export-ignore
 .styleci.yml export-ignore
+
+# Pustaka dan hasil build disimpan apa adanya di cabang ini, supaya server tidak perlu Composer dan Node.
+/vendor/** -text
+/public/build/** -text
+pasang.ps1 text eol=crlf

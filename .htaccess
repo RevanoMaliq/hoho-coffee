@@ -1,0 +1,2 @@
+# Website ini berjalan di porta sendiri, jadi Apache tidak perlu menyajikan isi folder ini (.env, database).
+Require all denied
